@@ -1,0 +1,90 @@
+"""
+Python Advanced Scenarios
+Contains:
+1. Arrays duplicate remove (order preserved)
+2. JSON payload validation
+3. Exception handling
+4. File handling exceptions
+5. User-defined exceptions
+6. Multiple exceptions
+"""
+
+import json
+
+print("\n--- 1. Arrays duplicate remove and order preserved ---")
+arr = [1, 2, 2, 3, 4, 4, 5]
+seen = set()
+unique_ordered = [x for x in arr if not (x in seen or seen.add(x))]
+print("Original:", arr)
+print("Unique Ordered:", unique_ordered)
+
+print("\n--- 2. JSON payload validation ---")
+payload = '{"username": "Abi123", "email": "abi@gmail.com", "age": 20}'
+data = json.loads(payload)
+
+# Required fields
+required = ["username", "email", "age"]
+
+for field in required:
+    if field not in data:
+        print(f"❌ Missing: {field}")
+    else:
+        print(f"✅ {field} exists")
+
+# Validate username, email, age
+if isinstance(data.get("username"), str) and len(data["username"]) >= 3:
+    print("✅ Username valid")
+else:
+    print("❌ Username invalid")
+
+if isinstance(data.get("email"), str) and "@" in data["email"] and "." in data["email"]:
+    print("✅ Email valid")
+else:
+    print("❌ Email invalid")
+
+if isinstance(data.get("age"), int) and data["age"] >= 18:
+    print("✅ Age valid")
+else:
+    print("❌ Age invalid")
+
+print("\n--- 3. Exception Handling (Basic try…except) ---")
+try:
+    x = int(input("Enter a number to divide 10: "))
+    print("Result:", 10 / x)
+except ValueError:
+    print("❌ Invalid input, enter a number")
+except ZeroDivisionError:
+    print("❌ Cannot divide by zero")
+finally:
+    print("✅ Done with basic exception handling")
+
+print("\n--- 4. File Handling Exception ---")
+try:
+    f = open("data.txt", "r")
+    print(f.read())
+except FileNotFoundError:
+    print("❌ File not found")
+finally:
+    print("✅ Finished file handling attempt")
+
+print("\n--- 5. User-defined Exception ---")
+class AgeError(Exception):
+    pass
+
+age = 15
+try:
+    if age < 18:
+        raise AgeError("Age must be 18 or above")
+except AgeError as e:
+    print("❌", e)
+
+print("\n--- 6. Multiple Exceptions ---")
+try:
+    num = int(input("Enter a number: "))
+    print("10 / num =", 10 / num)
+except ValueError:
+    print("❌ Please enter a valid number")
+except ZeroDivisionError:
+    print("❌ Cannot divide by zero")
+finally:
+    print("✅ Finished multiple exceptions check")
