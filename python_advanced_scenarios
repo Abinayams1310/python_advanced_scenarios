@@ -27,45 +27,45 @@ required = ["username", "email", "age"]
 
 for field in required:
     if field not in data:
-        print(f"❌ Missing: {field}")
+        print("Missing:", field)
     else:
-        print(f"✅ {field} exists")
+        print(field, "exists")
 
 # Validate username, email, age
 if isinstance(data.get("username"), str) and len(data["username"]) >= 3:
-    print("✅ Username valid")
+    print("Username valid")
 else:
-    print("❌ Username invalid")
+    print("Username invalid")
 
 if isinstance(data.get("email"), str) and "@" in data["email"] and "." in data["email"]:
-    print("✅ Email valid")
+    print("Email valid")
 else:
-    print("❌ Email invalid")
+    print("Email invalid")
 
 if isinstance(data.get("age"), int) and data["age"] >= 18:
-    print("✅ Age valid")
+    print("Age valid")
 else:
-    print("❌ Age invalid")
+    print("Age invalid")
 
 print("\n--- 3. Exception Handling (Basic try…except) ---")
 try:
     x = int(input("Enter a number to divide 10: "))
     print("Result:", 10 / x)
 except ValueError:
-    print("❌ Invalid input, enter a number")
+    print("Invalid input, enter a number")
 except ZeroDivisionError:
-    print("❌ Cannot divide by zero")
+    print("Cannot divide by zero")
 finally:
-    print("✅ Done with basic exception handling")
+    print("Done with basic exception handling")
 
 print("\n--- 4. File Handling Exception ---")
 try:
     f = open("data.txt", "r")
     print(f.read())
 except FileNotFoundError:
-    print("❌ File not found")
+    print("File not found")
 finally:
-    print("✅ Finished file handling attempt")
+    print("Finished file handling attempt")
 
 print("\n--- 5. User-defined Exception ---")
 class AgeError(Exception):
@@ -76,15 +76,15 @@ try:
     if age < 18:
         raise AgeError("Age must be 18 or above")
 except AgeError as e:
-    print("❌", e)
+    print(e)
 
 print("\n--- 6. Multiple Exceptions ---")
 try:
     num = int(input("Enter a number: "))
     print("10 / num =", 10 / num)
 except ValueError:
-    print("❌ Please enter a valid number")
+    print("Please enter a valid number")
 except ZeroDivisionError:
-    print("❌ Cannot divide by zero")
+    print("Cannot divide by zero")
 finally:
-    print("✅ Finished multiple exceptions check")
+    print("Finished multiple exceptions check")
